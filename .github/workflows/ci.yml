@@ -44,8 +44,11 @@ jobs:
         run: |
           sed -i 's/^  IsHeadless : false/  IsHeadless : true/' setting/config/vd_config.yml
           grep -q 'IsHeadless : true' setting/config/vd_config.yml
+          # Demo tests fail on purpose to exercise failure reporting; keep them out of CI.
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            sed -i 's/^  Tag : .*/  Tag : /' setting/config/vd_config.yml
+            sed -i 's/^  Tag : .*/  Tag : not demo_fail/' setting/config/vd_config.yml
+          else
+            sed -i 's/^  Tag : .*/  Tag : add_cart and not demo_fail/' setting/config/vd_config.yml
           fi
           grep -E 'IsHeadless|Tag' setting/config/vd_config.yml
 

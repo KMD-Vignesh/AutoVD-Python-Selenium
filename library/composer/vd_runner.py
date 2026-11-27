@@ -84,7 +84,7 @@ class RunnerVD:
         parallel_group_command: str = (
             "--dist loadfile" if ConfigVD.Pytest.is_parallel_group_by_file() else "--dist worksteal"
         )
-        tag_command: str = f"-m {tag_name}" if tag_name else ""
+        tag_command: str = f'-m "{tag_name}"' if tag_name else ""
         allure_json_command: str = f"--alluredir={allure_result} --allure-no-capture"
 
         pytest_command: str = f"pytest {dry_run_command} {failure_rerun_command} {tag_command} {output_command} {allure_json_command} {pytest_html_command} {pytest_json_command} {pytest_xml_command} {parallel_command} {parallel_group_command}"
