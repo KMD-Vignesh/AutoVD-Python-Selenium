@@ -2,7 +2,7 @@
 
 <h1>AutoVD-Python-Selenium</h1>
 
-<p><strong>Layered UI + API test automation framework for Python</strong><br>
+<p><strong>UI test automation framework for Python</strong><br>
 Selenium · pytest · Allure · Page Objects · VD Report</p>
 
 <p>
@@ -10,6 +10,7 @@ Selenium · pytest · Allure · Page Objects · VD Report</p>
   <a href="https://github.com/KMD-Vignesh/AutoVD-Python-Selenium"><img src="https://img.shields.io/badge/Selenium-4.22-43B02A?style=for-the-badge&logo=selenium&logoColor=white" alt="Selenium 4.22"></a>
   <a href="https://github.com/KMD-Vignesh/AutoVD-Python-Selenium"><img src="https://img.shields.io/badge/pytest-8.2-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest 8.2"></a>
   <a href="https://github.com/KMD-Vignesh/AutoVD-Python-Selenium/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge" alt="MIT License"></a>
+  <a href="https://github.com/KMD-Vignesh/AutoVD-Python-Selenium/actions/workflows/ci.yml"><img src="https://github.com/KMD-Vignesh/AutoVD-Python-Selenium/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 </div>
@@ -42,15 +43,15 @@ A pytest framework that keeps Selenium setup, reporting, and test data out of yo
 
 Seven implementations of the same layered idea. Pick the stack your team already uses; the concepts and reports stay familiar.
 
-| Framework                       | Stack                         | Covers    | Repository                                                                                  |
-| :------------------------------ | :---------------------------- | :-------- | :------------------------------------------------------------------------------------------ |
-| **Java + Selenium**             | Java 17 · Selenium 4 · TestNG | UI + REST | [AutoVD-Java-Selenium](https://github.com/KMD-Vignesh/AutoVD-Java-Selenium)                 |
-| **Java + Playwright**           | Java 17 · Playwright · TestNG | UI + REST | [AutoVD-Java-Playwright](https://github.com/KMD-Vignesh/AutoVD-Java-Playwright)             |
-| **C# + Playwright**             | C# · Playwright · NUnit       | UI        | [AutoVD-CS-Playwright](https://github.com/KMD-Vignesh/AutoVD-CS-Playwright)                 |
-| **Python + Selenium** — this repo | Python · Selenium · pytest  | UI + REST | [AutoVD-Python-Selenium](https://github.com/KMD-Vignesh/AutoVD-Python-Selenium)             |
-| **Python + Playwright**         | Python · Playwright · pytest  | UI        | [AutoVD-Python-Playwright](https://github.com/KMD-Vignesh/AutoVD-Python-Playwright)         |
-| **TypeScript + Playwright**     | TypeScript · Playwright       | UI + REST | [AutoVD-Typescript-Playwright](https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright) |
-| **TypeScript + Cypress**        | TypeScript · Cypress          | UI (E2E)  | [AutoVD-Typescript-Cypress](https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress)       |
+| Framework                   | Stack                         | Covers    | Repository                                                                                  |
+| :-------------------------- | :---------------------------- | :-------- | :------------------------------------------------------------------------------------------ |
+| **Java + Selenium**         | Java 17 · Selenium 4 · TestNG | UI + REST | [AutoVD-Java-Selenium](https://github.com/KMD-Vignesh/AutoVD-Java-Selenium)                 |
+| **Java + Playwright**       | Java 17 · Playwright · TestNG | UI + REST | [AutoVD-Java-Playwright](https://github.com/KMD-Vignesh/AutoVD-Java-Playwright)             |
+| **C# + Playwright**         | C# · Playwright · NUnit       | UI        | [AutoVD-CS-Playwright](https://github.com/KMD-Vignesh/AutoVD-CS-Playwright)                 |
+| **Python + Selenium** — this repo | Python · Selenium · pytest    | UI        | [AutoVD-Python-Selenium](https://github.com/KMD-Vignesh/AutoVD-Python-Selenium)             |
+| **Python + Playwright**     | Python · Playwright · pytest  | UI        | [AutoVD-Python-Playwright](https://github.com/KMD-Vignesh/AutoVD-Python-Playwright)         |
+| **TypeScript + Playwright** | TypeScript · Playwright       | UI + REST | [AutoVD-Typescript-Playwright](https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright) |
+| **TypeScript + Cypress**    | TypeScript · Cypress          | UI (E2E)  | [AutoVD-Typescript-Cypress](https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress)       |
 
 ## Quick Start
 
@@ -214,6 +215,14 @@ AutoVD-Python-Selenium/
 | pytest JSON / XML | `assets/pytest/json/pytest.json`, `assets/pytest/xml/pytest.xml` |
 
 The trend report keeps history, so you can compare runs by date and time.
+
+## Continuous Integration
+
+[![CI](https://github.com/KMD-Vignesh/AutoVD-Python-Selenium/actions/workflows/ci.yml/badge.svg)](https://github.com/KMD-Vignesh/AutoVD-Python-Selenium/actions/workflows/ci.yml)
+
+Every push and pull request runs `python runner.py` on Ubuntu; the nightly run at 02:00 UTC repeats it with the full test set and a rebuilt Allure report. Each run uploads Allure results, the VD report, and JUnit XML as an artifact kept for 14 days, plus a pass/fail summary on the run page.
+
+Check status from the badge above, the **Actions** tab, or `gh run list -R KMD-Vignesh/AutoVD-Python-Selenium`.
 
 ## Troubleshooting
 
