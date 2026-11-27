@@ -220,7 +220,7 @@ The trend report keeps history, so you can compare runs by date and time.
 
 [![CI](https://github.com/KMD-Vignesh/AutoVD-Python-Selenium/actions/workflows/ci.yml/badge.svg)](https://github.com/KMD-Vignesh/AutoVD-Python-Selenium/actions/workflows/ci.yml)
 
-Every push and pull request runs `python runner.py` on Ubuntu; the nightly run at 02:00 UTC repeats it with the full test set and a rebuilt Allure report. Each run uploads Allure results, the VD report, and JUnit XML as an artifact kept for 14 days, plus a pass/fail summary on the run page.
+Every push and pull request runs `python runner.py` with the `add_cart` marker on Ubuntu; the deliberate-failure demo test marked `demo_fail` is excluded so CI reflects real regressions. The nightly run at 02:00 UTC runs everything except that demo and rebuilds the Allure report. Each run uploads Allure results, the VD report, and JUnit XML as an artifact kept for 14 days, plus a pass/fail summary on the run page.
 
 Check status from the badge above, the **Actions** tab, or `gh run list -R KMD-Vignesh/AutoVD-Python-Selenium`.
 
